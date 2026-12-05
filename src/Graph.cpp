@@ -84,3 +84,24 @@ void Graph::BFS(int start, int destination) const{
 	}
 	cout << "\nTotal steps: " << path.size() - 1 << endl;
 }
+bool Graph::isConnected(int from, int to) const{
+	if(from < 0 || to < 0 || from >= (int)locations.size() || to >= (int)locations.size()){
+		return false;
+	}
+	for(int neighbor : adjacencyList[from]){
+		if(neighbor == to){
+			return true;
+		}
+	}
+	return false;
+}
+void Graph::displayNeighbors(int location) const{
+	if(location < 0 || location >= (int)locations.size()){
+		cout << "Invalid location!" << endl;
+		return;
+	}
+	cout << "Available destinations:" << endl;
+	for(int neighbor : adjacencyList[location]){
+		cout << neighbor << ". " << locations[neighbor] << endl;
+	}
+}
