@@ -13,5 +13,6 @@ public:
 	void addPath(int from, int to); 
 	void displayMap() const;
 	void DFS(int start) const;
+	void BFS(int start, int destination) const;
 };
 #endif

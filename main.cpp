@@ -35,5 +35,9 @@ int main(){
 	kingdom.displayMap();
 	cout << "\nDepth-First Search from Village:\n";
 	kingdom.DFS(0);
+	cout << "\nShortest path from Village to Dungeon:\n";
+	kingdom.BFS(0, 7);
+	cout << "\nShortest path from Swamp to Castle:\n";
+	kingdom.BFS(8, 2);
 	return 0;
 }

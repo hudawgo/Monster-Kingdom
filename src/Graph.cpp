@@ -1,4 +1,6 @@
 #include "../include/Graph.h"
+#include <queue>
+#include <algorithm>
 #include <iostream>
 using namespace std;
 void Graph::addLocation(const string& name){
@@ -38,4 +40,47 @@ void Graph::DFS(int start) const{
 	}
 	vector<bool> visited(locations.size(), false);
 	dfsHelper(start, visited);
+}
+void Graph::BFS(int start, int destination) const{
+	int size = locations.size(); 
+	if(start < 0 || destination < 0 || start >= size || destination >= size){
+		cout << "Invalid location!" << endl;
+		return;
+	}
+	vector<bool> visited(size, false);
+	vector<int> parent(size, -1); 
+	queue<int> q;
+	visited[start] = true;
+	q.push(start);
+	while(!q.empty()){
+		int current = q.front();
+		q.pop();
+		if(current == destination){
+			break;
+		}
+		for(int neighbor : adjacencyList[current]){
+			if(!visited[neighbor]){
+				visited[neighbor] = true;
+				parent[neighbor] = current; 
+				q.push(neighbor);
+			}
+		}
+	}
+	if(!visited[destination]){ 
+		cout << "No path exists!" << endl;
+		return;
+	}
+	vector<int> path;
+	for(int current = destination; current != -1; current = parent[current]){
+		path.push_back(current);
+	}
+	reverse(path.begin(), path.end());
+	cout << "Shortest path: ";
+	for(int i = 0; i < (int)path.size(); i++){
+		cout << locations[path[i]]; 
+		if(i < (int)path.size() - 1){
+			cout << " -> ";
+		}
+	}
+	cout << "\nTotal steps: " << path.size() - 1 << endl;
 }
