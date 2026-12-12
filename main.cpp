@@ -2,6 +2,7 @@
 //Monster Kingdom Game Map
 //Hudson Prigge
 //V01045694
+#include "include/HashTable.h"
 #include <limits>
 #include "include/Stack.h"
 #include <iostream>
@@ -10,6 +11,7 @@ using namespace std;
 int main(){
 	Graph kingdom;
 	Stack travelHistory;
+	HashTable artifacts;
 	kingdom.addLocation("Village");
 	kingdom.addLocation("Forest");
 	kingdom.addLocation("Castle");
@@ -31,6 +33,11 @@ int main(){
 	kingdom.addPath(5, 7);
 	kingdom.addPath(1, 8);
 	kingdom.addPath(6, 8);
+	artifacts.insert("Ocarina", "Village");
+	artifacts.insert("The Sword of Doom", "Castle");
+	artifacts.insert("Strength Gauntlets", "Cavern"); 
+	artifacts.insert("Barbarian Bone Battleaxe", "Dungeon");
+	artifacts.insert("Mystic Scroll", "Swamp");
 	int currentLocation = 0;
 	int choice;
 	bool running = true;
@@ -44,12 +51,15 @@ int main(){
 		cout << "3. Display Kingdom Map" << endl;
 		cout << "4. Find shortest path" << endl;
 		cout << "5. Depth-First Search" << endl;
-		cout << "6. Exit" << endl;
+		cout << "6. Search for an artifact" << endl; 
+		cout << "7. Display all artifacts" << endl;
+		cout << "8. Exit" << endl;
 		cout << "Choose an option: ";
 		if(!(cin >> choice)){
 			cin.clear();
 			cin.ignore(numeric_limits<streamsize>::max(), '\n');
-			cout << "Invalid input!" << endl; continue;
+			cout << "Invalid input!" << endl;
+			continue;
 		}
 		switch(choice){
 			case 1:{
@@ -85,7 +95,7 @@ int main(){
 				int destination;
 				cout << "Enter destination ID: ";
 				if(!(cin >> destination)){
-					cin.clear(); 
+					cin.clear();
 					cin.ignore(numeric_limits<streamsize>::max(), '\n'); cout << "Invalid input!" << endl; 
 					break;
 				}
@@ -93,13 +103,33 @@ int main(){
 			}
 			case 5: kingdom.DFS(currentLocation);
 			break;
-			case 6:
+			case 6:{
+				string name;
+				cout << "Enter artifact name: ";
+				cin.ignore(numeric_limits<streamsize>::max(), '\n'); 
+				getline(cin, name);
+				int index = artifacts.search(name);
+				if(index != -1){
+					cout << "Artifact found at hash table index " << index << "!" << endl;
+					cout << "Artifact: " << name << endl;
+				}
+				else{
+					cout << "Artifact not found!" << endl;
+				}
+				break;
+			}
+			case 7:
+				cout << "\nArtifacts in Monster Kingdom:\n";
+				artifacts.display();
+				break;
+			case 8:
 				cout << "Thanks for playing Monster Kingdom!" << endl;
 				running = false;
 				break;
-				default:
+                        default:
 				cout << "Invalid menu option!" << endl;
+				break;
+			}
 		}
-	}
 	return 0;
 }
