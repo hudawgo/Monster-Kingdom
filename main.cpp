@@ -2,6 +2,7 @@
 //Monster Kingdom Game Map
 //Hudson Prigge
 //V01045694
+#include "include/BST.h"
 #include "include/QuestHeap.h"
 #include "include/HashTable.h"
 #include <limits>
@@ -14,6 +15,7 @@ int main(){
 	Stack travelHistory;
 	HashTable artifacts;
 	QuestHeap quests;
+	BST inventory;
 	kingdom.addLocation("Village");
 	kingdom.addLocation("Forest");
 	kingdom.addLocation("Castle");
@@ -62,7 +64,11 @@ int main(){
 		cout << "7. Display all artifacts" << endl;
 		cout << "8. Display available quests" << endl;
 		cout << "9. Complete highest-priority quest" << endl;
-		cout << "10. Exit" << endl;
+		cout << "10. Collect an artifact" << endl;
+		cout << "11. Search inventory" << endl;
+		cout << "12. Remove inventory item" <<endl;
+		cout << "13. Display inventory" << endl;
+		cout << "14. Exit" << endl;
 		cout << "Choose an option: ";
 		if(!(cin >> choice)){
 			cin.clear();
@@ -146,15 +152,58 @@ int main(){
 				}
 				break;
 				}
-			case 10:
+			case 10:{
+				string name; cout <<"Enter artifact name to collect: ";
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				getline(cin, name);
+				if(artifacts.search(name) == -1){
+					cout << "Artifact does not exist!" << endl;
+				}
+				else if(inventory.search(name)){
+				cout << "Artifact already in inventory!" << endl;
+				}
+				else{ inventory.insert(name);
+				cout << "Artifact collected: " << name << endl;
+				}
+				break;
+			}
+			case 11:{
+				string name;
+				cout << "Enter artifact name to search: ";
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				getline(cin, name);
+				if(inventory.search(name)){
+					cout << "Artifact found in inventory!" << endl;
+				}
+				else{
+					cout << "Artifact not in inventory!" << endl;
+				}
+			break;
+			}
+			case 12:{
+				string name; cout << "Enter artifact name to remove: ";
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				getline(cin, name);
+				if(inventory.search(name)){
+					inventory.remove(name);
+					cout << "Artifact removed!" << endl;
+				}
+				else{ cout << "Artifact not in inventory!" << endl;
+			}
+			break;
+			}
+			case 13:
+				inventory.displayInOrder();
+				break;
+				case 14:
 				cout << "Thanks for playing Monster Kingdom!" << endl;
 				running = false;
 				break;
-                        default:
+			default:
 				cout << "Invalid menu option!" << endl;
 				break;
-        }
-	}
-       return 0;
-}
+					}
+				}
+			return 0;
+		}
 
