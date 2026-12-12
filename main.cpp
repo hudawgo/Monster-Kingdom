@@ -2,6 +2,7 @@
 //Monster Kingdom Game Map
 //Hudson Prigge
 //V01045694
+#include "include/QuestHeap.h"
 #include "include/HashTable.h"
 #include <limits>
 #include "include/Stack.h"
@@ -12,6 +13,7 @@ int main(){
 	Graph kingdom;
 	Stack travelHistory;
 	HashTable artifacts;
+	QuestHeap quests;
 	kingdom.addLocation("Village");
 	kingdom.addLocation("Forest");
 	kingdom.addLocation("Castle");
@@ -38,6 +40,11 @@ int main(){
 	artifacts.insert("Strength Gauntlets", "Cavern"); 
 	artifacts.insert("Barbarian Bone Battleaxe", "Dungeon");
 	artifacts.insert("Mystic Scroll", "Swamp");
+	quests.insert("Defend the Village", "Village", 90);
+	quests.insert("Explore the Haunted Forest", "Forest", 40);
+	quests.insert("Defeat the Castle Guardian", "Castle", 100);
+	quests.insert("Retrieve the Mystic Scroll", "Swamp", 70);
+	quests.insert("Clear the Dungeon", "Dungeon", 80);
 	int currentLocation = 0;
 	int choice;
 	bool running = true;
@@ -53,7 +60,9 @@ int main(){
 		cout << "5. Depth-First Search" << endl;
 		cout << "6. Search for an artifact" << endl; 
 		cout << "7. Display all artifacts" << endl;
-		cout << "8. Exit" << endl;
+		cout << "8. Display available quests" << endl;
+		cout << "9. Complete highest-priority quest" << endl;
+		cout << "10. Exit" << endl;
 		cout << "Choose an option: ";
 		if(!(cin >> choice)){
 			cin.clear();
@@ -123,13 +132,29 @@ int main(){
 				artifacts.display();
 				break;
 			case 8:
+				quests.display();
+				break;
+			case 9:{
+				Quest completedQuest;
+				if(quests.extractMax(completedQuest)){
+					cout << "\nQuest Completed: " << completedQuest.name << endl;
+					cout << "Location: " << completedQuest.location << endl;
+					cout << "Priority: " << completedQuest.priority << endl;
+				}
+				else{
+					cout << "No quests remaining!" << endl;
+				}
+				break;
+				}
+			case 10:
 				cout << "Thanks for playing Monster Kingdom!" << endl;
 				running = false;
 				break;
                         default:
 				cout << "Invalid menu option!" << endl;
 				break;
-			}
-		}
-	return 0;
+        }
+	}
+       return 0;
 }
+
